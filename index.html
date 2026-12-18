@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Trattoria Il Cortile – Bergamo</title>
+<meta name="claude:search" content="Sito vetrina dimostrativo di una trattoria bergamasca di fantasia, Trattoria Il Cortile. Mostra il piatto del giorno su una lavagna, il menu con casoncelli e polenta, gli orari e i pulsanti per chiamare o scrivere su WhatsApp. Stile semplice e pulito con illustrazioni del cortile e dei piatti, adatto a telefono, per ristoranti e piccole attività locali.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F6F1;--fg:#1B2622;--muted:#5B6A63;--surface:#FFFFFF;--line:#D6DBD2;
+  --accent:#9A6410;--btn:#1E3A32;--btn-fg:#FFFFFF;--board:#1E3A32;--chalk:#F1EFE4;--chalk-dim:#B9C7BF;--gold:#E3B23C;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101A17;--fg:#E9EDE6;--muted:#9DAEA5;--surface:#17251F;--line:#2B3B34;
+    --accent:#E3B23C;--btn:#E3B23C;--btn-fg:#1B1A10;--board:#0B1411;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101A17;--fg:#E9EDE6;--muted:#9DAEA5;--surface:#17251F;--line:#2B3B34;
+  --accent:#E3B23C;--btn:#E3B23C;--btn-fg:#1B1A10;--board:#0B1411;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0}
+h2{font-size:clamp(1.7rem,4.5vw,2.3rem);margin-bottom:6px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+
+/* Hero */
+.hero{padding:44px 0 36px}
+.hero h1{font-size:clamp(2.6rem,10vw,5rem);letter-spacing:-.02em;max-width:11ch}
+.hero .lead{font-size:1.15rem;max-width:34ch;color:var(--muted);margin:16px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:13px 22px;border-radius:6px;background:var(--btn);color:var(--btn-fg);font-weight:600;text-decoration:none;border:2px solid var(--btn)}
+.btn.alt{background:transparent;color:var(--fg);border-color:var(--fg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Lavagna */
+.board{background:var(--board);color:var(--chalk);border:10px solid #7A5A36;border-radius:4px;padding:26px 24px 22px;margin-top:34px;max-width:520px;transform:rotate(-.6deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.board h2{font-size:1.9rem;color:var(--gold);margin-bottom:4px}
+.board .date{color:var(--chalk-dim);font-size:.95rem;margin-bottom:14px}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed rgba(241,239,228,.28);font-family:var(--serif);font-size:1.15rem}
+.board li span:last-child{white-space:nowrap;color:var(--gold)}
+
+section{padding:46px 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr;gap:32px;margin-top:22px}
+@media(min-width:720px){.two{grid-template-columns:1fr 1fr;gap:48px}}
+.cat h3{font-size:1.35rem;margin-bottom:10px;color:var(--accent)}
+.dish{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.dish .name{font-weight:600}
+.dish .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:16px}
+.dish .price{font-weight:600;white-space:nowrap}
+.desc{display:block;font-weight:400;color:var(--muted);font-size:.93rem;line-height:1.4}
+.note{font-size:.9rem;color:var(--muted);margin-top:18px}
+
+.scene{margin:30px 0 0;border-radius:8px;overflow:hidden}
+.scene svg{display:block;width:100%;height:clamp(170px,32vw,300px)}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:22px}
+.gal figure{margin:0}
+.gal svg{display:block;width:100%;height:auto;border-radius:8px}
+.gal figcaption{margin-top:8px;font-family:var(--serif);font-weight:500}
+
+/* Orari */
+table{border-collapse:collapse;width:100%;max-width:460px;margin-top:14px}
+td{padding:10px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:500}
+.closed td:last-child{color:var(--muted);font-weight:400}
+
+.info{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px}
+.info p{margin-bottom:8px}
+
+footer{padding:30px 0 40px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+
+/* Barra contatti su telefono */
+.bar{display:none}
+@media(max-width:719px){
+  body{padding-bottom:78px}
+  .bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:5}
+  .bar a{flex:1;text-align:center;padding:13px 8px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--btn);color:var(--btn-fg);border:2px solid var(--btn)}
+  .bar a.alt{background:transparent;color:var(--fg);border-color:var(--fg)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Trattoria Il Cortile</h1>
+    <p class="lead">Cucina bergamasca fatta in casa, a due passi dalla Città Alta.</p>
+    <div class="btns">
+      <a class="btn" href="tel:+390350000000">Chiama per prenotare</a>
+      <a class="btn alt" href="#menu">Guarda il menu</a>
+    </div>
+
+    <figure class="scene">
+      <svg viewBox="0 0 960 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Il cortile della trattoria la sera, con le luci accese e un tavolo apparecchiato">
+        <rect width="960" height="300" fill="#1B3029"/>
+        <rect y="60" width="960" height="210" fill="#B9A383"/>
+        <g fill="#F2C464" stroke="#6B4E2E" stroke-width="6">
+          <path id="w" d="M120 250V150a40 40 0 0 1 80 0V250Z"/>
+          <path d="M440 250V150a40 40 0 0 1 80 0V250Z"/>
+          <path d="M760 250V150a40 40 0 0 1 80 0V250Z"/>
+        </g>
+        <g stroke="#6B4E2E" stroke-width="4"><path d="M160 110v140M480 110v140M800 110v140M120 190h80M440 190h80M760 190h80"/></g>
+        <rect y="250" width="960" height="50" fill="#4A3A28"/>
+        <path d="M0 40Q240 110 480 40Q720 110 960 40" fill="none" stroke="#2A1E12" stroke-width="3"/>
+        <g fill="#FFD66B"><circle cx="120" cy="66" r="8"/><circle cx="240" cy="75" r="8"/><circle cx="360" cy="66" r="8"/><circle cx="480" cy="40" r="8"/><circle cx="600" cy="66" r="8"/><circle cx="720" cy="75" r="8"/><circle cx="840" cy="66" r="8"/></g>
+        <g fill="#FFD66B" opacity=".22"><circle cx="120" cy="66" r="18"/><circle cx="240" cy="75" r="18"/><circle cx="360" cy="66" r="18"/><circle cx="480" cy="40" r="18"/><circle cx="600" cy="66" r="18"/><circle cx="720" cy="75" r="18"/><circle cx="840" cy="66" r="18"/></g>
+        <rect x="405" y="212" width="150" height="12" rx="4" fill="#F1EFE4"/>
+        <path d="M420 224v36M540 224v36" stroke="#F1EFE4" stroke-width="6"/>
+        <ellipse cx="450" cy="210" rx="26" ry="6" fill="#fff"/><ellipse cx="510" cy="210" rx="26" ry="6" fill="#fff"/>
+        <rect x="477" y="190" width="6" height="20" fill="#F1EFE4"/><path d="M480 178q-6 8 0 12q6-4 0-12Z" fill="#FFB43C"/>
+        <g fill="#2F5A3A"><ellipse cx="60" cy="232" rx="30" ry="22"/><ellipse cx="900" cy="232" rx="30" ry="22"/></g>
+        <g fill="#8A4B2A"><rect x="40" y="244" width="40" height="26" rx="4"/><rect x="880" y="244" width="40" height="26" rx="4"/></g>
+      </svg>
+    </figure>
+
+    <div class="board" aria-label="Piatti del giorno">
+      <h2>Oggi in cucina</h2>
+      <div class="date">Piatti del giorno, fino a esaurimento</div>
+      <ul>
+        <li><span>Casoncelli alla bergamasca</span><span>11 €</span></li>
+        <li><span>Polenta taragna e brasato</span><span>14 €</span></li>
+        <li><span>Torta di mele della nonna</span><span>5 €</span></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Il menu</h2>
+    <p class="muted">Ingredienti di stagione, pasta e dolci fatti in casa.</p>
+    <div class="two">
+      <div class="cat">
+        <h3>Antipasti</h3>
+        <div class="dish"><span class="name">Tagliere di salumi bergamaschi</span><span class="dots"></span><span class="price">12 €</span></div>
+        <div class="dish"><span class="name">Formaggella con miele e noci</span><span class="dots"></span><span class="price">9 €</span></div>
+        <div class="dish"><span class="name">Sformatino di verdure<span class="desc">Con fonduta di taleggio</span></span><span class="dots"></span><span class="price">8 €</span></div>
+
+        <h3 style="margin-top:26px">Primi</h3>
+        <div class="dish"><span class="name">Casoncelli alla bergamasca<span class="desc">Burro, salvia e pancetta</span></span><span class="dots"></span><span class="price">11 €</span></div>
+        <div class="dish"><span class="name">Scarpinocc de Parre<span class="desc">Ripieni di formaggio, burro fuso</span></span><span class="dots"></span><span class="price">11 €</span></div>
+        <div class="dish"><span class="name">Pizzoccheri della Valtellina</span><span class="dots"></span><span class="price">10 €</span></div>
+      </div>
+
+      <div class="cat">
+        <h3>Secondi</h3>
+        <div class="dish"><span class="name">Polenta taragna e brasato</span><span class="dots"></span><span class="price">14 €</span></div>
+        <div class="dish"><span class="name">Coniglio al forno con patate</span><span class="dots"></span><span class="price">15 €</span></div>
+        <div class="dish"><span class="name">Tagliata di manzo<span class="desc">Rucola e grana</span></span><span class="dots"></span><span class="price">17 €</span></div>
+
+        <h3 style="margin-top:26px">Dolci</h3>
+        <div class="dish"><span class="name">Polenta e osei</span><span class="dots"></span><span class="price">5 €</span></div>
+        <div class="dish"><span class="name">Torta di mele della nonna</span><span class="dots"></span><span class="price">5 €</span></div>
+        <div class="dish"><span class="name">Tiramisù</span><span class="dots"></span><span class="price">5 €</span></div>
+      </div>
+    </div>
+    <p class="note">Coperto 2 €. Per allergie e intolleranze chiedi al personale, ti diciamo cosa c’è in ogni piatto.</p>
+  </div>
+</section>
+
+<section id="galleria">
+  <div class="wrap">
+    <h2>Dal nostro tavolo</h2>
+    <p class="muted">Illustrazioni dimostrative: nel sito vero qui ci sono le foto dei vostri piatti.</p>
+    <div class="gal">
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Piatto di casoncelli con burro e salvia">
+          <rect width="200" height="200" fill="#7A5A36"/>
+          <circle cx="100" cy="100" r="86" fill="#E6E2D2"/><circle cx="100" cy="100" r="68" fill="#fff" stroke="#D8D4C4"/>
+          <g fill="#F0D68A" stroke="#C9A94F" stroke-width="2"><ellipse cx="78" cy="88" rx="22" ry="14" transform="rotate(-20 78 88)"/><ellipse cx="120" cy="82" rx="22" ry="14" transform="rotate(15 120 82)"/><ellipse cx="96" cy="112" rx="22" ry="14" transform="rotate(5 96 112)"/><ellipse cx="132" cy="114" rx="20" ry="13" transform="rotate(-25 132 114)"/><ellipse cx="68" cy="118" rx="18" ry="12" transform="rotate(30 68 118)"/></g>
+          <g fill="#E8B930" opacity=".6"><circle cx="88" cy="100" r="6"/><circle cx="112" cy="98" r="7"/><circle cx="100" cy="124" r="6"/></g>
+          <g fill="#A94A3A"><rect x="84" y="76" width="7" height="5"/><rect x="126" y="96" width="7" height="5"/><rect x="74" y="104" width="7" height="5"/><rect x="108" y="122" width="7" height="5"/></g>
+          <g fill="#4F7A3A"><ellipse cx="100" cy="92" rx="9" ry="5" transform="rotate(-30 100 92)"/><ellipse cx="112" cy="108" rx="9" ry="5" transform="rotate(25 112 108)"/></g>
+        </svg>
+        <figcaption>Casoncelli alla bergamasca</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Piatto di polenta taragna con brasato">
+          <rect width="200" height="200" fill="#7A5A36"/>
+          <circle cx="100" cy="100" r="86" fill="#E6E2D2"/><circle cx="100" cy="100" r="68" fill="#fff" stroke="#D8D4C4"/>
+          <ellipse cx="100" cy="112" rx="48" ry="30" fill="#E3B23C"/><ellipse cx="100" cy="108" rx="40" ry="22" fill="#EBC254"/>
+          <ellipse cx="100" cy="96" rx="34" ry="14" fill="#4A2414" opacity=".55"/>
+          <g fill="#6B3A22"><ellipse cx="86" cy="94" rx="16" ry="11"/><ellipse cx="114" cy="92" rx="15" ry="10"/><ellipse cx="100" cy="104" rx="16" ry="10"/></g>
+          <g fill="#8A5232"><ellipse cx="84" cy="91" rx="8" ry="4"/><ellipse cx="112" cy="89" rx="8" ry="4"/><ellipse cx="98" cy="101" rx="8" ry="4"/></g>
+          <g fill="#4F7A3A"><circle cx="96" cy="84" r="2.5"/><circle cx="108" cy="98" r="2.5"/><circle cx="90" cy="108" r="2.5"/></g>
+        </svg>
+        <figcaption>Polenta taragna e brasato</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Fetta di torta di mele">
+          <rect width="200" height="200" fill="#7A5A36"/>
+          <circle cx="100" cy="100" r="86" fill="#E6E2D2"/><circle cx="100" cy="100" r="68" fill="#fff" stroke="#D8D4C4"/>
+          <path d="M52 118L148 92L152 116L58 144Z" fill="#E4B04D"/>
+          <path d="M58 144L152 116L152 134L58 162Z" fill="#B97F2A"/>
+          <g fill="#F7EBC2" stroke="#D9C68A"><ellipse cx="70" cy="126" rx="9" ry="4" transform="rotate(-18 70 126)"/><ellipse cx="92" cy="119" rx="9" ry="4" transform="rotate(-18 92 119)"/><ellipse cx="114" cy="112" rx="9" ry="4" transform="rotate(-18 114 112)"/><ellipse cx="136" cy="105" rx="9" ry="4" transform="rotate(-18 136 105)"/></g>
+          <g fill="#fff" opacity=".85"><circle cx="80" cy="114" r="1.8"/><circle cx="102" cy="108" r="1.8"/><circle cx="124" cy="100" r="1.8"/><circle cx="96" cy="128" r="1.8"/><circle cx="120" cy="122" r="1.8"/></g>
+        </svg>
+        <figcaption>Torta di mele della nonna</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="orari">
+  <div class="wrap">
+    <h2>Quando siamo aperti</h2>
+    <table>
+      <tr class="closed"><td>Lunedì</td><td>Chiuso</td></tr>
+      <tr><td>Martedì – Venerdì</td><td>12–14:30 e 19–22:30</td></tr>
+      <tr><td>Sabato</td><td>12–14:30 e 19–23</td></tr>
+      <tr><td>Domenica</td><td>12–15</td></tr>
+    </table>
+    <p class="note">Nel fine settimana consigliamo di prenotare.</p>
+  </div>
+</section>
+
+<section id="contatti">
+  <div class="wrap">
+    <h2>Dove trovarci</h2>
+    <div class="info">
+      <p><strong>Trattoria Il Cortile</strong><br>Via dei Mille 12, 24100 Bergamo</p>
+      <p>Telefono: <a href="tel:+390350000000">035 000 0000</a></p>
+      <div class="btns" style="margin-top:16px">
+        <a class="btn" href="tel:+390350000000">Chiama</a>
+        <a class="btn alt" href="https://wa.me/390000000000">Scrivi su WhatsApp</a>
+        <a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=Via+dei+Mille+12+Bergamo">Apri su Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Trattoria Il Cortile. Sito dimostrativo: nome, indirizzo, prezzi e contatti sono di fantasia.</p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Contatti rapidi">
+  <a href="tel:+390350000000">Chiama</a>
+  <a class="alt" href="https://wa.me/390000000000">WhatsApp</a>
+</nav>
+
+</body>
+</html>
